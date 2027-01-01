@@ -101,7 +101,7 @@ def test_event_date_changes_sample_freshness():
     later = build_priority_table(
         make_station(),
         measurements,
-        as_of="2026-12-31",
+        as_of="2027-01-02",
     )
 
     assert early.loc[0, "freshness_points"] == 3
