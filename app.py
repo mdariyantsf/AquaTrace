@@ -144,12 +144,10 @@ if st.button(
             )
 
         with st.spinner("Building event-date-aware review priorities..."):
-            event_cutoff = f"{event_date.isoformat()}T23:59:59Z"
-
             table = build_priority_table(
                 result.stations,
                 result.measurements,
-                as_of=event_cutoff,
+                as_of=event_date,
             )
 
         st.session_state["analysis"] = {
@@ -206,10 +204,7 @@ if analysis:
     else:
         c1, c2, c3, c4 = st.columns(4)
 
-        c1.metric(
-            "Stations reviewed",
-            f"{len(table):,}",
-        )
+        c1.metric("Stations reviewed", f"{len(table):,}")
 
         c2.metric(
             "Higher review priority",
